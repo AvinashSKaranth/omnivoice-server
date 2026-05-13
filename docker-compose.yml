@@ -1,0 +1,17 @@
+services:
+  omnivoice-api:
+    build: .
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./models:/app/models:ro
+    environment:
+      - MODEL_PATH=/app/models/omnivoice-base-Q4_K_M.gguf
+      - CODEC_PATH=/app/models/omnivoice-tokenizer-Q4_K_M.gguf
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
